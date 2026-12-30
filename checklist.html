@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="成功大道搬家清單">
+<title>成功大道 10F｜滾動式搬家與裝修清單 v2（2027/01/16 交屋・四大預算版）</title>
+<style>
+  :root {
+    --bg: #f4f3ef;
+    --card: #ffffff;
+    --ink: #1f2933;
+    --muted: #616e7c;
+    --accent: #2c5e4f;
+    --accent-soft: #e6f0ec;
+    --warn: #b45309;
+    --warn-soft: #fef3c7;
+    --border: #d9e2ec;
+    --done: #9aa5b1;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    line-height: 1.5;
+    padding-bottom: 90px;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #214a3e 0%, #2f6958 100%);
+    color: #fff;
+    padding: 20px 24px 18px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+  }
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: 0.5px; }
+  .subtitle { font-size: 13px; opacity: 0.88; margin-top: 3px; }
+
+  .action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  button {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 15px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.08s ease, opacity 0.15s;
+  }
+  button:active { transform: scale(0.97); }
+  .btn-pdf { background: #fbbf24; color: #1f2933; }
+  .btn-copy { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
+  .btn-backup { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.25); font-size: 13px; padding: 9px 12px; }
+
+  .container {
+    max-width: 1080px;
+    margin: 18px auto;
+    padding: 0 18px;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  }
+  .card-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 0 0 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Dashboard Grid */
+  .dash-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .stat-box {
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+  }
+  .stat-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .stat-val { font-size: 20px; font-weight: 800; color: var(--ink); margin-top: 4px; }
+  .stat-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .progress-wrap {
+    margin-top: 14px;
+    background: #e4e7eb;
+    height: 12px;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2c5e4f, #38a169);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+
+  /* Date & Measurement Inputs */
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .field input, .field textarea, .field select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd2d9;
+    border-radius: 9px;
+    font-size: 15px;
+    font-family: inherit;
+    background: #fff;
+    color: var(--ink);
+  }
+  .field input:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(44,94,79,0.14);
+  }
+  .auto-hint {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--warn-soft);
+    color: var(--warn);
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  /* Filter Pills */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    align-items: center;
+  }
+  .pill {
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .pill.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  /* Checklist Items */
+  .phase-badge {
+    font-size: 12px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  .item-list { list-style: none; margin: 0; padding: 0; }
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 11px 8px;
+    border-bottom: 1px solid #eef2f6;
+  }
+  .item:last-child { border-bottom: none; }
+  .item input[type="checkbox"] {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    margin-top: 1px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .item-body { flex: 1; min-width: 0; }
+  .item-text { font-size: 15px; font-weight: 600; color: var(--ink); }
+  .item-note { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .item.checked .item-text { text-decoration: line-through; color: var(--done); }
+  .item.checked .item-note { color: #b0bac5; }
+
+  .item-meta {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    margin-top: 6px;
+    flex-wrap: wrap;
+  }
+  .inline-input {
+    border: 1px solid #d9e2ec;
+    border-radius: 7px;
+    padding: 5px 9px;
+    font-size: 13px;
+    font-family: inherit;
+    color: var(--ink);
+    background: #f9fafb;
+    min-width: 140px;
+    flex: 1;
+  }
+  .inline-cost {
+    width: 115px;
+    flex: 0 0 115px;
+    text-align: right;
+  }
+  .del-btn {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 5px 9px;
+    font-size: 12px;
+    border-radius: 7px;
+  }
+
+  /* Add custom task row */
+  .add-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .add-row input {
+    flex: 1;
+    min-width: 200px;
+    padding: 9px 12px;
+    border: 1px solid #cbd2d9;
+    border-radius: 9px;
+    font-size: 14px;
+  }
+  .add-row button {
+    background: var(--accent);
+    color: #fff;
+    padding: 9px 14px;
+  }
+
+  /* Toast */
+  #toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1f2933;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+    z-index: 200;
+    max-width: 90%;
+    text-align: center;
+  }
+  #toast.show { opacity: 1; }
+
+  .ipad-tip {
+    font-size: 12.5px;
+    color: var(--muted);
+    background: #eef4f2;
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+  }
+
+  /* Print / Export PDF Styling */
+  .print-only { display: none; }
+  @media print {
+    body { background: #fff; padding: 0; font-size: 11.5pt; }
+    header { position: static; background: #214a3e !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 14px 18px; }
+    .no-print, .action-bar, .filter-bar, .add-row, .del-btn, .ipad-tip, #toast { display: none !important; }
+    .print-only { display: block !important; }
+    .container { max-width: 100%; margin: 10px 0; padding: 0 8px; }
+    .card { box-shadow: none; border: 1px solid #cbd2d9; break-inside: avoid; page-break-inside: avoid; padding: 12px 14px; margin-bottom: 10px; }
+    .item { padding: 6px 2px; }
+    .inline-input { border: none; background: transparent; padding: 2px 0; font-weight: 600; color: #1f2933; }
+    .field input, .field textarea { border: 1px solid #e4e7eb; padding: 5px 8px; }
+    .item.hidden-by-filter { display: flex !important; }
+    .card.hidden-by-filter { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div>
+      <h1>🏠 成功大道 10F｜滾動式搬家與裝修清單</h1>
+      <div class="subtitle" id="lastSavedText">iPad 離線版・所有勾選與紀錄自動儲存於本機</div>
+    </div>
+    <div class="action-bar">
+      <button class="btn-pdf" onclick="exportPDF()">📄 存成 PDF 給 AI</button>
+      <button class="btn-copy" onclick="copySummary()">📋 複製文字回報</button>
+      <button class="btn-backup" onclick="exportJSON()">💾 備份</button>
+      <button class="btn-backup" onclick="document.getElementById('importFile').click()">📂 還原</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="ipad-tip no-print">
+    💡 <strong>iPad 離線存成 PDF 方法</strong>：隨時勾選進度、填寫現場複量尺寸與實際花費 → 點右上角 <strong>「📄 存成 PDF 給 AI」</strong> → 跳出列印預覽後，點右上角 <strong>分享按鈕 → 儲存到檔案（PDF）</strong>，再直接把該 PDF 傳給我就能幫你滾動更新下一輪！
+  </div>
+
+  <!-- Dashboard -->
+  <div class="card">
+    <div class="card-title">
+      <span>📊 總進度與預算實支儀表板</span>
+      <span class="phase-badge" id="overallPctBadge">0% 完成</span>
+    </div>
+    <div class="dash-grid">
+      <div class="stat-box">
+        <div class="stat-label">總待辦完成度</div>
+        <div class="stat-val" id="statDone">0 / 0</div>
+        <div class="stat-sub">勾選後自動即時更新</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">淘寶家具＋海運實支（目標 10 萬）</div>
+        <div class="stat-val" id="statTaobao">$0</div>
+        <div class="stat-sub">預估含運約 $89,300～$93,300</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Momo 家電＋小家電實支（另計）</div>
+        <div class="stat-val" id="statMomo">$0</div>
+        <div class="stat-sub">三大家電估 $64,028（含退稅）</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">① 裝修硬裝＋燈具實支</div>
+        <div class="stat-val" id="statDiy">$0</div>
+        <div class="stat-sub">預估 $179,500（＋開關插座）</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">④ 工作室設備實支</div>
+        <div class="stat-val" id="statEquip">$0</div>
+        <div class="stat-sub">X2D Combo＋耗材 估 $47,800</div>
+      </div>
+    </div>
+    <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <!-- Dates & Auto-Timeline -->
+  <div class="card">
+    <div class="card-title"><span>📅 關鍵日期與海運倒推</span></div>
+    <div class="form-grid">
+      <div class="field">
+        <label>預計交屋日</label>
+        <input type="date" id="dateHandover" onchange="saveMeta()">
+      </div>
+      <div class="field">
+        <label>DIY 地板／磁磚漆預計完工日</label>
+        <input type="date" id="dateDiyDone" onchange="saveMeta()">
+      </div>
+      <div class="field">
+        <label>目標正式入住日</label>
+        <input type="date" id="dateMoveIn" onchange="saveMeta()">
+      </div>
+    </div>
+    <div class="auto-hint" id="timelineHint">填寫「預計交屋日」或「DIY 完工日」，會自動幫你反推淘寶家具海運（抓 18 天）的最晚下單日。</div>
+  </div>
+
+  <!-- On-site Measurements -->
+  <div class="card">
+    <div class="card-title"><span>📏 現場複量關鍵尺寸紀錄（交屋當天直接填）</span></div>
+    <div class="form-grid">
+      <div class="field">
+        <label>10F 電梯門寬 × 高 × 深 (cm)</label>
+        <input type="text" id="mElevator" placeholder="例：90 × 210 × 160" oninput="saveMeta()">
+      </div>
+      <div class="field">
+        <label>1F 製造工作室 實測寬 × 深 (模型 227×409)</label>
+        <input type="text" id="mWorkshop" placeholder="填入實測 cm" oninput="saveMeta()">
+      </div>
+      <div class="field">
+        <label>1F 外側入住臥室 實測 (模型 315×311)</label>
+        <input type="text" id="mBed1F" placeholder="填入實測 cm" oninput="saveMeta()">
+      </div>
+      <div class="field">
+        <label>2F 外側入住主臥 實測 (模型 325×306)</label>
+        <input type="text" id="mBed2F" placeholder="填入實測 cm" oninput="saveMeta()">
+      </div>
+      <div class="field">
+        <label>1F 冰箱位寬 × 深 & 插座確認 (需 ≥75×75)</label>
+        <input type="text" id="mFridge" placeholder="寬×深＋有無110V插座" oninput="saveMeta()">
+      </div>
+      <div class="field">
+        <label>1F 陽台洗衣機位寬 × 深 & 進排水</label>
+        <input type="text" id="mWasher" placeholder="寬×深＋水龍頭/插座" oninput="saveMeta()">
+      </div>
+      <div class="field">
+        <label>2F 辦公室冷氣實際掛牆面</label>
+        <input type="text" id="mAc2F" placeholder="例：衛浴側牆 / 樓梯側牆 / 門上" oninput="saveMeta()">
+      </div>
+      <div class="field">
+        <label>1F / 2F 衛浴馬桶旁有無 110V 插座</label>
+        <input type="text" id="mBathOutlet" placeholder="1F 有/無；2F 有/無" oninput="saveMeta()">
+      </div>
+    </div>
+  </div>
+
+  <!-- Filter Bar -->
+  <div class="filter-bar no-print">
+    <button class="pill active" onclick="setFilter('all', this)">全部階段</button>
+    <button class="pill" onclick="setFilter('todo', this)">只看未完成</button>
+    <button class="pill" onclick="setFilter('done', this)">只看已完成</button>
+  </div>
+
+  <!-- Phases Container -->
+  <div id="phasesRoot"></div>
+
+  <!-- Rolling Notes -->
+  <div class="card">
+    <div class="card-title"><span>📝 現場備忘與滾動變更紀錄（匯出 PDF 會一併給 AI）</span></div>
+    <div class="field">
+      <textarea id="rollingNotes" rows="5" placeholder="例：2026/01/05 驗屋發現 2F 衛浴通風扇聲音偏大，需更換；沙發改看另一款 210cm..." oninput="saveMeta()"></textarea>
+    </div>
+  </div>
+</div>
+
+<div id="toast">已儲存</div>
+
+<script>
+const STORAGE_KEY = "chenggong_dadao_moving_v2_20270116";
+
+const DEFAULT_DATA = {
+  "meta": {
+    "dateHandover": "2027-01-16",
+    "dateDiyDone": "2027-01-30",
+    "dateMoveIn": "2027-02-01",
+    "mElevator": "",
+    "mWorkshop": "模型值 227×409 cm",
+    "mBed1F": "模型值 315×311 cm（注意床尾到衣櫃40cm，確認是否改推拉門！）",
+    "mBed2F": "模型值 325×306 cm",
+    "mFridge": "需 ≥75×75×170 cm＋獨立110V",
+    "mWasher": "需 ≥60×68 cm（旁有不可移動瓦斯桶×2）",
+    "mAc2F": "",
+    "mBathOutlet": "",
+    "rollingNotes": "[2026-12-30] 預計 2027/01/16(六)–17(日) 交屋！四大核心預算合計約 38.8 萬：①裝修 179,500+開關插座 ②淘寶家具含運 ~91,300 ③Momo三大家電退稅後 64,028 ④X2D Combo 台灣公司貨 42,800 + 淘寶耗材配件包 5,000（已取消桌上CNC）。"
+  },
+  "phases": [
+    {
+      "id": "p0",
+      "title": "Phase 0｜交屋前卡位（12/31–01/15）＆ 01/16–17 交屋當天",
+      "budgetGroup": "other",
+      "items": [
+        {
+          "id": "p0_0",
+          "text": "【急件】預約 01/18 起接力工班檔期（油漆／鋁門窗／衛浴安裝／乾濕分離／裝燈）",
+          "note": "確認 8 萬油漆是否含兩間廁所磁磚漆",
+          "done": false,
+          "cost": "",
+          "memo": ""
+        },
+        {
+          "id": "p0_1",
+          "text": "現場複量 8 項關鍵尺寸（特別注意：1F 臥室實測寬度若 <315cm，建議衣櫃改推拉門）",
+          "note": "1F床尾到三門開門衣櫃目前模型淨距 40cm，現場務必確認",
+          "done": false,
+          "cost": "",
+          "memo": ""
+        },
+        {
+          "id": "p0_2",
+          "text": "點交固定設備：5 台冷氣、廚房瓦斯爐／抽油煙機、熱水器、陽台瓦斯桶×2、餐桌1＋餐椅4",
+          "note": "逐台測試冷房與排水",
+          "done": false,
+          "cost": "",
+          "memo": ""
+        },
+        {
+          "id": "p0_3",
+          "text": "辦理水、電、瓦斯過戶抄表拍照 ＋ 申裝寬頻網路 ＋ 管委會報備施工",
+          "note": "確認電梯保護板與貨車臨停規則",
+          "done": false,
+          "cost": "",
+          "memo": ""
+        }
+      ]
+    },
+    {
+      "id": "p1",
+      "title": "Phase 1｜① 裝修硬裝＋衛浴＋燈具＋開關插座（預估 $179,500＋開關插座）",
+      "budgetGroup": "diy",
+      "items": [
+        {
+          "id": "p1_win",
+          "text": "鋁門窗修繕／調整（最優先進場）",
+          "note": "預估 $5,000",
+          "done": false,
+          "cost": "5000",
+          "memo": ""
+        },
+        {
+          "id": "p1_paint",
+          "text": "全室油漆工程（含確認兩間廁所磁磚漆、批土補洞）",
+          "note": "預估 $80,000（先拆舊衛浴再上磁磚漆）",
+          "done": false,
+          "cost": "80000",
+          "memo": ""
+        },
+        {
+          "id": "p1_bath_mat",
+          "text": "廁所衛浴三大件（兩套材料：馬桶＋面盆＋淋浴龍頭組）",
+          "note": "預估 $17,000（交屋前先訂料）",
+          "done": false,
+          "cost": "17000",
+          "memo": ""
+        },
+        {
+          "id": "p1_bath_inst",
+          "text": "衛浴三大件安裝工資（磁磚漆養護乾透後進場）",
+          "note": "預估 $6,000",
+          "done": false,
+          "cost": "6000",
+          "memo": ""
+        },
+        {
+          "id": "p1_shower",
+          "text": "乾濕分離（1/16 現場複量淋浴區寬度後下單安裝）",
+          "note": "預估 $10,000",
+          "done": false,
+          "cost": "10000",
+          "memo": ""
+        },
+        {
+          "id": "p1_light_room",
+          "text": "4 間房間超薄吸頂燈（4 盞 × $2,000）",
+          "note": "預估 $8,000",
+          "done": false,
+          "cost": "8000",
+          "memo": ""
+        },
+        {
+          "id": "p1_light_bk",
+          "text": "2 間廁所＋廚房超薄燈（共 7 盞）",
+          "note": "預估 $14,000",
+          "done": false,
+          "cost": "14000",
+          "memo": ""
+        },
+        {
+          "id": "p1_light_inst",
+          "text": "裝燈師傅工資（1 天，油漆完工後安裝）",
+          "note": "預估 $3,000",
+          "done": false,
+          "cost": "3000",
+          "memo": ""
+        },
+        {
+          "id": "p1_switch",
+          "text": "淘寶採購：台灣 118 型 110V 開關×20 ＋ 三孔接地插座×20（含備品）",
+          "note": "務必選台灣 118 型 120×70mm，估 $4,500–6,000（待結帳核實）",
+          "done": false,
+          "cost": "5000",
+          "memo": ""
+        },
+        {
+          "id": "p1_floor",
+          "text": "背膠仿木地板鋪設（最後一道硬裝！等油漆衛浴裝燈全退場再鋪）",
+          "note": "預估 $36,500（1F 17.5坪＋2F 10坪，大門外公共梯廳不鋪）",
+          "done": false,
+          "cost": "36500",
+          "memo": ""
+        },
+        {
+          "id": "p1_peg",
+          "text": "1F 工作室後牆上牆：2 片 150×50 cm 金屬洞洞板工具牆",
+          "note": "總面積 150×100 cm，工具全上架",
+          "done": false,
+          "cost": "",
+          "memo": ""
+        }
+      ]
+    },
+    {
+      "id": "p2_tb",
+      "title": "Phase 2A｜② 淘寶純家具下單與海運（上限 10 萬內｜估 $89,300–93,300）",
+      "budgetGroup": "taobao",
+      "items": [
+        {
+          "id": "tb_0",
+          "text": "確認 EZ WAY 實名認證＆趁 1 月初提早下單急用家具（海運抓 14–21 天）",
+          "note": "趕 01/30 地板完工後進場",
+          "done": false,
+          "cost": "",
+          "memo": ""
+        },
+        {
+          "id": "tb_1",
+          "text": "1F 工作室（6 件）：150×75 實木組裝台、120×60 列印台、洞洞板×2＋掛鉤、靜音工具車",
+          "note": "商品 $8,101 ＋ 海運估 $2,600~3,200",
+          "done": false,
+          "cost": "8101",
+          "memo": ""
+        },
+        {
+          "id": "tb_2",
+          "text": "2F 入住主臥（5 件）：冬木齊邊床、22cm 捲包床墊、1.4m 推拉衣櫃、床頭櫃×2",
+          "note": "商品 $23,747 ＋ 海運估 $4,300~5,200",
+          "done": false,
+          "cost": "23747",
+          "memo": ""
+        },
+        {
+          "id": "tb_3",
+          "text": "1F 入住臥室（5 件）：木和工橡木床、22cm 捲包床墊、1.2m 衣櫃（現場確認是否改推拉門）、床頭櫃×2",
+          "note": "商品 $16,520 ＋ 海運估 $3,800~4,600",
+          "done": false,
+          "cost": "16520",
+          "memo": ""
+        },
+        {
+          "id": "tb_4",
+          "text": "2F 安靜辦公室（3 件）：月燁 1.6m 三抽書桌、人體工學椅、80cm 落地書櫃",
+          "note": "商品 $6,800 ＋ 海運估 $1,800~2,300",
+          "done": false,
+          "cost": "6800",
+          "memo": ""
+        },
+        {
+          "id": "tb_5",
+          "text": "1F 客廳與玄關（4 件）：2m 沙發、1.8m 電視櫃、1.2m 岩板茶几、1m 鞋櫃",
+          "note": "商品 $17,456 ＋ 海運估 $4,200~5,400",
+          "done": false,
+          "cost": "17456",
+          "memo": ""
+        },
+        {
+          "id": "tb_ship",
+          "text": "淘寶海運總運費＋關稅＋10F 電梯上樓搬運費",
+          "note": "預估中位 $18,700（區間 $16,700–20,700）",
+          "done": false,
+          "cost": "18700",
+          "memo": ""
+        }
+      ]
+    },
+    {
+      "id": "p2_momo",
+      "title": "Phase 2B｜③ Momo 三大家電 ＋ 入住必買小家電",
+      "budgetGroup": "momo",
+      "items": [
+        {
+          "id": "mm_1",
+          "text": "Panasonic NR-B427TVS-B 422L 雙門冰箱（含安裝）",
+          "note": "Momo 估 $22,616（地板完工後進場）",
+          "done": false,
+          "cost": "22616",
+          "memo": ""
+        },
+        {
+          "id": "mm_2",
+          "text": "Panasonic NA-V130LB-L 13kg 變頻洗衣機（含安裝）",
+          "note": "Momo 估 $17,512（旁有瓦斯桶×2，現場確認進排水）",
+          "done": false,
+          "cost": "17512",
+          "memo": ""
+        },
+        {
+          "id": "mm_3",
+          "text": "TCL 65Q6C 65吋 QD-Mini LED 電視（含基本安裝）",
+          "note": "Momo 估 $25,900（等 1.8m 電視櫃組好再約裝）",
+          "done": false,
+          "cost": "25900",
+          "memo": ""
+        },
+        {
+          "id": "mm_tax",
+          "text": "線上申請：財政部一級能效電冰箱貨物稅退稅（-$2,000）",
+          "note": "填入 -2000 扣抵實支",
+          "done": false,
+          "cost": "-2000",
+          "memo": ""
+        },
+        {
+          "id": "mm_4",
+          "text": "【選配小家電】除濕機＋Mesh Wi-Fi 6 兩顆組＋DC 循環扇＋微波爐／電鍋＋吸塵器",
+          "note": "另計估 $15,500–27,500（依實際採購再填實支）",
+          "done": false,
+          "cost": "",
+          "memo": ""
+        }
+      ]
+    },
+    {
+      "id": "p2_equip",
+      "title": "Phase 2C｜④ 1F 工作室設備（台灣公司貨主機＋淘寶耗材配件包）",
+      "budgetGroup": "equip",
+      "items": [
+        {
+          "id": "eq_1",
+          "text": "台灣授權商（達億 Mastech3D）：Bambu Lab X2D Combo（雙噴頭＋AMS 2 Pro 防潮烘乾箱）",
+          "note": "台灣 110V 國際版不鎖區＋1年保固，參考價 $42,800",
+          "done": false,
+          "cost": "42800",
+          "memo": ""
+        },
+        {
+          "id": "eq_2",
+          "text": "淘寶 3D 列印必買耗材與配件打包（併入家具海運最省運費！）",
+          "note": "ASA/PC/PA-CF/TPU 線材＋0.4/0.6mm 硬化鋼噴嘴＋備用 PEI 板＋M2-M5 熱熔銅螺母＆壓頭＋排風軟管擋板＋矽膠乾燥劑，估 $5,000",
+          "done": false,
+          "cost": "5000",
+          "memo": ""
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Phase 3｜組裝定位、打包搬家與正式入住（01/31–02月初）",
+      "budgetGroup": "other",
+      "items": [
+        {
+          "id": "p3_1",
+          "text": "先組 1F/2F 雙人床架 → 拆捲包床墊回彈 24 小時 → 啟用兩間臥室",
+          "note": "",
+          "done": false,
+          "cost": "",
+          "memo": ""
+        },
+        {
+          "id": "p3_2",
+          "text": "組 2F 辦公室桌椅書櫃 ＋ 測試雙螢幕與 Mesh Wi-Fi",
+          "note": "",
+          "done": false,
+          "cost": "",
+          "memo": ""
+        },
+        {
+          "id": "p3_3",
+          "text": "1F 客廳沙發／茶几／電視櫃／鞋櫃定位 ＋ 安裝 65 吋電視",
+          "note": "",
+          "done": false,
+          "cost": "",
+          "memo": ""
+        },
+        {
+          "id": "p3_4",
+          "text": "1F 工作室定位：X2D Combo 接窗邊排風管、150×75 實木組裝測試台與洞洞板工具上架",
+          "note": "",
+          "done": false,
+          "cost": "",
+          "memo": ""
+        },
+        {
+          "id": "p3_5",
+          "text": "補裝遮光窗簾 ＋ 通訊地址變更（銀行／監理站／健保／北科大／Scania）",
+          "note": "",
+          "done": false,
+          "cost": "",
+          "memo": ""
+        }
+      ]
+    }
+  ]
+};
+
+let state = loadState();
+let currentFilter = "all";
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.phases && parsed.meta) return parsed;
+    }
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_DATA));
+}
+
+function persistState(showMsg = false) {
+  try {
+    state.updatedAt = new Date().toLocaleString("zh-TW", { hour12: false });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    document.getElementById("lastSavedText").textContent = "已自動儲存於本機｜最後更新：" + state.updatedAt;
+    if (showMsg) toast("進度已儲存");
+  } catch (e) {
+    toast("儲存失敗（請檢查 Safari 是否為私密瀏覽模式）");
+  }
+}
+
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window._t);
+  window._t = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+function formatMoney(n) {
+  return "$" + Math.round(n).toLocaleString("zh-TW");
+}
+
+function updateTimelineHint() {
+  const dDiy = state.meta.dateDiyDone || state.meta.dateHandover;
+  const hint = document.getElementById("timelineHint");
+  if (!dDiy) {
+    hint.textContent = "填寫「預計交屋日」或「DIY 完工日」，會自動幫你反推淘寶家具海運（抓 18 天）的最晚下單日。";
+    return;
+  }
+  const base = new Date(dDiy + "T00:00:00");
+  const targetOrder = new Date(base.getTime() - 18 * 86400000);
+  const y = targetOrder.getFullYear();
+  const m = String(targetOrder.getMonth() + 1).padStart(2, "0");
+  const d = String(targetOrder.getDate()).padStart(2, "0");
+  hint.textContent = `🚢 海運倒推提醒：若預計 ${dDiy} 準備讓家具進場，建議最晚在 【${y}-${m}-${d}】 前完成淘寶 23 件家具下單（預留 18 天海運與清關）。`;
+}
+
+function loadMetaToInputs() {
+  Object.keys(state.meta).forEach(k => {
+    const el = document.getElementById(k);
+    if (el) el.value = state.meta[k] || "";
+  });
+  updateTimelineHint();
+}
+
+function saveMeta() {
+  Object.keys(state.meta).forEach(k => {
+    const el = document.getElementById(k);
+    if (el) state.meta[k] = el.value;
+  });
+  updateTimelineHint();
+  persistState(false);
+}
+
+function updateDashboard() {
+  let total = 0, done = 0;
+  let sumTaobao = 0, sumMomo = 0, sumDiy = 0, sumEquip = 0;
+  state.phases.forEach(p => {
+    p.items.forEach(it => {
+      total++;
+      if (it.done) done++;
+      const c = parseFloat(String(it.cost || "").replace(/[,$\s]/g, "")) || 0;
+      if (p.budgetGroup === "taobao") sumTaobao += c;
+      else if (p.budgetGroup === "momo") sumMomo += c;
+      else if (p.budgetGroup === "diy") sumDiy += c;
+      else if (p.budgetGroup === "equip") sumEquip += c;
+    });
+  });
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById("statDone").textContent = `${done} / ${total}`;
+  document.getElementById("overallPctBadge").textContent = `${pct}% 完成`;
+  document.getElementById("progressFill").style.width = pct + "%";
+  document.getElementById("statTaobao").textContent = formatMoney(sumTaobao);
+  document.getElementById("statMomo").textContent = formatMoney(sumMomo);
+  document.getElementById("statDiy").textContent = formatMoney(sumDiy);
+  if (document.getElementById("statEquip")) document.getElementById("statEquip").textContent = formatMoney(sumEquip);
+}
+
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderPhases();
+}
+
+function renderPhases() {
+  const root = document.getElementById("phasesRoot");
+  root.innerHTML = "";
+  state.phases.forEach((p, pIdx) => {
+    const pDone = p.items.filter(x => x.done).length;
+    const card = document.createElement("div");
+    card.className = "card";
+
+    let visibleCount = 0;
+    const listHtml = p.items.map((it, iIdx) => {
+      const hidden = (currentFilter === "todo" && it.done) || (currentFilter === "done" && !it.done);
+      if (!hidden) visibleCount++;
+      return `
+        <li class="item ${it.done ? "checked" : ""} ${hidden ? "hidden-by-filter" : ""}" style="${hidden ? "display:none" : ""}">
+          <input type="checkbox" ${it.done ? "checked" : ""} onchange="toggleItem(${pIdx}, ${iIdx}, this.checked)">
+          <div class="item-body">
+            <div class="item-text">${escapeHtml(it.text)}</div>
+            ${it.note ? `<div class="item-note">${escapeHtml(it.note)}</div>` : ""}
+            <div class="item-meta">
+              <input class="inline-input" type="text" placeholder="備註／實際型號或進度..." value="${escapeAttr(it.memo || "")}" oninput="updateItemField(${pIdx}, ${iIdx}, 'memo', this.value)">
+              <input class="inline-input inline-cost" type="number" inputmode="numeric" placeholder="實支(台幣)" value="${escapeAttr(it.cost || "")}" oninput="updateItemField(${pIdx}, ${iIdx}, 'cost', this.value)">
+              ${it.custom ? `<button class="del-btn" onclick="deleteItem(${pIdx}, ${iIdx})">刪除</button>` : ""}
+            </div>
+          </div>
+        </li>`;
+    }).join("");
+
+    if (visibleCount === 0 && currentFilter !== "all") {
+      card.classList.add("hidden-by-filter");
+      card.style.display = "none";
+    }
+
+    card.innerHTML = `
+      <div class="card-title">
+        <span>${escapeHtml(p.title)}</span>
+        <span class="phase-badge">${pDone} / ${p.items.length}</span>
+      </div>
+      <ul class="item-list">${listHtml}</ul>
+      <div class="add-row">
+        <input type="text" id="addInput_${pIdx}" placeholder="＋ 在此階段新增滾動待辦項目...">
+        <button onclick="addItem(${pIdx})">新增</button>
+      </div>
+    `;
+    root.appendChild(card);
+  });
+  updateDashboard();
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+function escapeAttr(s) {
+  return escapeHtml(s).replace(/"/g,"&quot;");
+}
+
+function toggleItem(pIdx, iIdx, val) {
+  state.phases[pIdx].items[iIdx].done = val;
+  persistState(false);
+  renderPhases();
+}
+
+function updateItemField(pIdx, iIdx, field, val) {
+  state.phases[pIdx].items[iIdx][field] = val;
+  persistState(false);
+  if (field === "cost") updateDashboard();
+}
+
+function addItem(pIdx) {
+  const inp = document.getElementById(`addInput_${pIdx}`);
+  const text = (inp.value || "").trim();
+  if (!text) return;
+  state.phases[pIdx].items.push({
+    id: "custom_" + Date.now(),
+    text,
+    note: "新增於 " + new Date().toLocaleDateString("zh-TW"),
+    done: false,
+    cost: "",
+    memo: "",
+    custom: true
+  });
+  inp.value = "";
+  persistState(true);
+  renderPhases();
+}
+
+function deleteItem(pIdx, iIdx) {
+  state.phases[pIdx].items.splice(iIdx, 1);
+  persistState(true);
+  renderPhases();
+}
+
+function exportPDF() {
+  persistState(false);
+  toast("跳出列印視窗後，點右上角「分享 → 儲存到檔案」即可存成 PDF！");
+  setTimeout(() => window.print(), 350);
+}
+
+function copySummary() {
+  persistState(false);
+  let lines = [];
+  lines.push(`【成功大道 10F 滾動搬家進度回報｜${new Date().toLocaleString("zh-TW", {hour12:false})}】`);
+  lines.push(`交屋日：${state.meta.dateHandover || "未填"}｜DIY完工：${state.meta.dateDiyDone || "未填"}｜入住日：${state.meta.dateMoveIn || "未填"}`);
+  lines.push("");
+  lines.push("【現場複量】");
+  const mMap = [
+    ["10F電梯", state.meta.mElevator],
+    ["1F工作室", state.meta.mWorkshop],
+    ["1F外側臥室", state.meta.mBed1F],
+    ["2F外側主臥", state.meta.mBed2F],
+    ["1F冰箱位", state.meta.mFridge],
+    ["1F陽台洗衣機位", state.meta.mWasher],
+    ["2F辦公室冷氣牆面", state.meta.mAc2F],
+    ["衛浴馬桶旁插座", state.meta.mBathOutlet]
+  ];
+  mMap.forEach(([k, v]) => { if (v) lines.push(`- ${k}：${v}`); });
+  lines.push("");
+  state.phases.forEach(p => {
+    const doneCount = p.items.filter(x => x.done).length;
+    lines.push(`【${p.title}】(${doneCount}/${p.items.length})`);
+    p.items.forEach(it => {
+      const mark = it.done ? "☑" : "☐";
+      const extra = [it.cost ? `實支$${it.cost}` : "", it.memo ? `備註:${it.memo}` : ""].filter(Boolean).join("｜");
+      lines.push(`${mark} ${it.text}${extra ? " (" + extra + ")" : ""}`);
+    });
+    lines.push("");
+  });
+  if (state.meta.rollingNotes) {
+    lines.push("【現場備忘與變更】");
+    lines.push(state.meta.rollingNotes);
+  }
+  const out = lines.join("\n");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(out).then(() => toast("已複製完整進度文字，可直接貼到對話給我！"));
+  } else {
+    const ta = document.createElement("textarea");
+    ta.value = out;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    toast("已複製完整進度文字！");
+  }
+}
+
+function exportJSON() {
+  persistState(false);
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `成功大道_搬家清單備份_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  toast("已匯出 JSON 備份檔");
+}
+
+function importJSON(evt) {
+  const f = evt.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const parsed = JSON.parse(r.result);
+      if (parsed && parsed.phases && parsed.meta) {
+        state = parsed;
+        persistState(false);
+        loadMetaToInputs();
+        renderPhases();
+        toast("已成功還原進度！");
+      } else {
+        toast("檔案格式不符");
+      }
+    } catch (e) {
+      toast("讀取備份失敗");
+    }
+  };
+  r.readAsText(f);
+  evt.target.value = "";
+}
+
+// Init
+loadMetaToInputs();
+renderPhases();
+if (state.updatedAt) {
+  document.getElementById("lastSavedText").textContent = "已自動儲存於本機｜最後更新：" + state.updatedAt;
+}
+</script>
+</body>
+</html>
