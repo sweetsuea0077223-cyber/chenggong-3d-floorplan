@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>成功大道 10F｜全室採購總表（安裝位置・名稱・數量・連結・價錢）</title>
+<title>成功大道 10F｜全室採購總表 v2（安裝位置・名稱・數量・連結・價錢・備註換貨）</title>
 <style>
   :root {
     --bg: #f5f6f8;
@@ -12,113 +12,141 @@
     --muted: #64748b;
     --accent: #0f766e;
     --accent-soft: #e6f4f1;
+    --warn: #b45309;
+    --warn-soft: #fef3c7;
     --border: #e2e8f0;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0; background: var(--bg); color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
-    line-height: 1.45; padding-bottom: 40px;
+    line-height: 1.45; padding-bottom: 50px;
   }
   header {
-    background: #134e4a; color: #fff; padding: 16px 20px;
+    background: #134e4a; color: #fff; padding: 14px 18px;
     position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 10px rgba(0,0,0,0.12);
   }
   .h-inner {
-    max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap;
+    max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap;
     justify-content: space-between; align-items: center; gap: 10px;
   }
-  h1 { margin: 0; font-size: 19px; font-weight: 800; }
-  .sub { font-size: 12.5px; opacity: 0.88; margin-top: 2px; }
-  .h-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 18.5px; font-weight: 800; }
+  .sub { font-size: 12px; opacity: 0.88; margin-top: 2px; }
+  .h-btns { display: flex; gap: 7px; flex-wrap: wrap; }
   .h-btns button {
-    border: none; border-radius: 8px; padding: 8px 13px; font-size: 13px;
+    border: none; border-radius: 8px; padding: 8px 12px; font-size: 12.5px;
     font-weight: 700; cursor: pointer; font-family: inherit;
   }
+  .btn-copy { background: #38bdf8; color: #0f172a; }
   .btn-pdf { background: #fbbf24; color: #1e293b; }
   .btn-3d { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.35) !important; }
 
-  .wrap { max-width: 1180px; margin: 16px auto; padding: 0 14px; }
+  .wrap { max-width: 1320px; margin: 14px auto; padding: 0 12px; }
 
-  /* 4-Bucket Summary Cards */
   .summary {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 10px; margin-bottom: 14px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 9px; margin-bottom: 12px;
   }
   .sbox {
     background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-    padding: 12px 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+    padding: 11px 13px; box-shadow: 0 1px 4px rgba(0,0,0,0.03);
   }
   .sbox.total { background: #0f172a; color: #fff; border-color: #0f172a; }
-  .sbox .lbl { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .sbox .lbl { font-size: 11.5px; color: var(--muted); font-weight: 700; }
   .sbox.total .lbl { color: #94a3b8; }
-  .sbox .val { font-size: 20px; font-weight: 800; margin-top: 4px; color: var(--accent); }
+  .sbox .val { font-size: 19px; font-weight: 800; margin-top: 3px; color: var(--accent); }
   .sbox.total .val { color: #fbbf24; }
-  .sbox .note { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .sbox .note { font-size: 11px; color: var(--muted); margin-top: 2px; }
   .sbox.total .note { color: #cbd5e1; }
 
-  /* Zone Filter Pills */
   .filters {
     display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch;
-    padding: 4px 0 12px; scrollbar-width: none;
+    padding: 4px 0 11px; scrollbar-width: none;
   }
   .filters::-webkit-scrollbar { display: none; }
   .pill {
     flex-shrink: 0; border: 1px solid var(--border); background: #fff; color: var(--ink);
-    border-radius: 20px; padding: 6px 13px; font-size: 13px; font-weight: 600; cursor: pointer;
+    border-radius: 20px; padding: 6px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer;
   }
   .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .pill.memo-pill { border-color: #f59e0b; color: #b45309; background: #fffbeb; }
+  .pill.memo-pill.active { background: #d97706; color: #fff; border-color: #d97706; }
 
-  /* Clean 5-Column Table */
   .table-card {
     background: var(--card); border: 1px solid var(--border); border-radius: 14px;
     overflow: hidden; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
   }
   .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  table { width: 100%; border-collapse: collapse; min-width: 720px; }
+  table { width: 100%; border-collapse: collapse; min-width: 920px; }
   thead th {
-    background: #f1f5f9; color: #334155; font-size: 13px; font-weight: 800;
-    text-align: left; padding: 11px 12px; border-bottom: 2px solid var(--border); white-space: nowrap;
+    background: #f1f5f9; color: #334155; font-size: 12.5px; font-weight: 800;
+    text-align: left; padding: 10px 10px; border-bottom: 2px solid var(--border); white-space: nowrap;
   }
   tbody td {
-    padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; font-size: 13.5px;
+    padding: 10px; border-bottom: 1px solid var(--border); vertical-align: middle; font-size: 13px;
   }
   tbody tr:hover { background: #f8fafc; }
   tbody tr.bought { opacity: 0.48; background: #f8fafc; }
   tbody tr.bought .iname { text-decoration: line-through; }
+  tbody tr.has-memo { background: #fffdf5; }
 
   .zone-tag {
-    display: inline-block; padding: 3px 9px; border-radius: 6px;
-    font-size: 12px; font-weight: 700; background: var(--accent-soft); color: var(--accent); white-space: nowrap;
+    display: inline-block; padding: 3px 8px; border-radius: 6px;
+    font-size: 11.5px; font-weight: 700; background: var(--accent-soft); color: var(--accent); white-space: nowrap;
   }
-  .cat-sub { display: block; font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .cat-sub { display: block; font-size: 10.5px; color: var(--muted); margin-top: 2px; }
   .iname { font-weight: 600; color: var(--ink); }
   .qty { font-weight: 700; white-space: nowrap; text-align: center; }
   .price-cell { font-weight: 800; color: #0f172a; white-space: nowrap; text-align: right; }
-  .pnote { display: block; font-size: 11px; font-weight: 500; color: var(--muted); }
+  .pnote { display: block; font-size: 10.5px; font-weight: 500; color: var(--muted); }
 
   .buy-btn {
-    display: inline-block; padding: 6px 11px; border-radius: 8px;
+    display: inline-block; padding: 5px 10px; border-radius: 8px;
     background: var(--accent); color: #fff; text-decoration: none;
-    font-size: 12.5px; font-weight: 700; white-space: nowrap;
+    font-size: 12px; font-weight: 700; white-space: nowrap;
   }
   .buy-btn:hover { background: #115e59; }
   .local-tag {
-    display: inline-block; padding: 4px 9px; border-radius: 6px;
-    background: #f1f5f9; color: #64748b; font-size: 12px; font-weight: 600; white-space: nowrap;
+    display: inline-block; padding: 4px 8px; border-radius: 6px;
+    background: #f1f5f9; color: #64748b; font-size: 11.5px; font-weight: 600; white-space: nowrap;
   }
-  .chk { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+  .chk { width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; }
+
+  /* Remark / Replacement Link Cell */
+  .memo-box {
+    width: 100%; min-width: 220px; min-height: 44px; padding: 6px 8px;
+    border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit;
+    font-size: 12.5px; line-height: 1.35; resize: vertical; background: #fff; color: var(--ink);
+  }
+  .memo-box:focus { outline: none; border-color: #0f766e; box-shadow: 0 0 0 2px rgba(15,118,110,0.15); }
+  .memo-links { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 5px; }
+  .alt-link {
+    display: inline-block; padding: 2px 7px; border-radius: 5px;
+    background: #fef3c7; color: #b45309; border: 1px solid #f59e0b;
+    font-size: 11px; font-weight: 700; text-decoration: none;
+  }
+  .print-memo { display: none; white-space: pre-wrap; word-break: break-all; font-size: 11.5px; color: #92400e; }
 
   tfoot td {
-    background: #f8fafc; font-weight: 800; font-size: 14.5px; padding: 13px 12px;
+    background: #f8fafc; font-weight: 800; font-size: 14px; padding: 12px 10px;
     border-top: 2px solid #cbd5e1;
   }
+
+  #toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 24px;
+    font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none;
+    transition: all 0.22s ease; z-index: 99; box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
   @media print {
     header { position: static; background: #134e4a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .no-print { display: none !important; }
-    table { min-width: 0; font-size: 11.5px; }
+    table { min-width: 0; font-size: 11px; }
     .buy-btn { color: #0f766e !important; background: none !important; padding: 0; text-decoration: underline; }
+    .memo-box, .memo-links { display: none !important; }
+    .print-memo { display: block !important; }
   }
 </style>
 </head>
@@ -127,12 +155,13 @@
 <header>
   <div class="h-inner">
     <div>
-      <h1>🏠 成功大道 10F｜全室採購總表（簡明 5 欄版）</h1>
-      <div class="sub">預計交屋：2027/01/16–17｜安裝位置・名稱・數量・購買連結・價錢 一表看懂</div>
+      <h1>🏠 成功大道 10F｜全室採購總表 v2（含備註／換貨連結）</h1>
+      <div class="sub">在右邊「備註」貼上想換的商品連結會自動儲存 → 點「📋 複製備註給 AI 討論」直接貼回聊天室一起看！</div>
     </div>
     <div class="h-btns no-print">
-      <button class="btn-3d" onclick="window.open('https://sweetsuea0077223-cyber.github.io/chenggong-3d-floorplan/','_blank')">🧱 開啟 3D 格局圖</button>
-      <button class="btn-pdf" onclick="window.print()">📄 存成 PDF / 列印</button>
+      <button class="btn-copy" onclick="copyMemosForAI()">📋 複製備註給 AI 討論 (<span id="memoCount">0</span>)</button>
+      <button class="btn-3d" onclick="window.open('https://sweetsuea0077223-cyber.github.io/chenggong-3d-floorplan/','_blank')">🧱 3D 格局圖</button>
+      <button class="btn-pdf" onclick="window.print()">📄 存成 PDF</button>
     </div>
   </div>
 </header>
@@ -147,11 +176,12 @@
         <thead>
           <tr>
             <th class="no-print" style="width:40px;text-align:center;">已買</th>
-            <th style="width:135px;">安裝位置</th>
+            <th style="width:120px;">安裝位置</th>
             <th>名稱與規格</th>
-            <th style="width:76px;text-align:center;">數量</th>
-            <th style="width:135px;">連結</th>
-            <th style="width:125px;text-align:right;">價錢（NT$）</th>
+            <th style="width:68px;text-align:center;">數量</th>
+            <th style="width:125px;">目前連結</th>
+            <th style="width:115px;text-align:right;">價錢（NT$）</th>
+            <th style="width:260px;">📝 備註／想換的購買連結</th>
           </tr>
         </thead>
         <tbody id="tbody"></tbody>
@@ -160,6 +190,7 @@
             <td class="no-print"></td>
             <td colspan="4" id="footLabel">目前篩選合計</td>
             <td id="footTotal" style="text-align:right;color:#0f766e;"></td>
+            <td style="font-size:11.5px;color:#64748b;font-weight:500;">備註自動儲存在本機瀏覽器</td>
           </tr>
         </tfoot>
       </table>
@@ -167,19 +198,48 @@
   </div>
 </div>
 
+<div id="toast">已儲存</div>
+
 <script>
 const ITEMS = [{"zone": "1F 工作室", "cat": "② 淘寶家具", "name": "邁德 5cm 實木重型組裝工作台（150×75×80 cm）", "qty": "1 張", "price": 5004, "priceNote": "¥1,112", "url": "https://item.taobao.com/item.htm?id=662470513066", "vendor": "淘寶・邁德"}, {"zone": "1F 工作室", "cat": "② 淘寶家具", "name": "匠帝仕 重型鋼木 3D 列印工作台（120×60×80 cm）", "qty": "1 張", "price": 1017, "priceNote": "¥226", "url": "https://detail.tmall.com/item.htm?id=946476212650", "vendor": "天貓・匠帝仕"}, {"zone": "1F 工作室", "cat": "② 淘寶家具", "name": "馳兔 1.4mm 金屬方孔洞洞板工具牆（150×50 cm，上下拼成 150×100）", "qty": "2 片", "price": 851, "priceNote": "¥94.4×2", "url": "https://detail.tmall.com/item.htm?id=552158231230", "vendor": "天貓・馳兔"}, {"zone": "1F 工作室", "cat": "② 淘寶家具", "name": "馳兔 洞洞板 T2 掛鉤配件套組", "qty": "1 組", "price": 216, "priceNote": "¥48", "url": "https://detail.tmall.com/item.htm?id=552158231230", "vendor": "天貓・馳兔"}, {"zone": "1F 工作室", "cat": "② 淘寶家具", "name": "銀犀 三層帶抽屜靜音煞車輪工具車（64×35×73 cm）", "qty": "1 台", "price": 1013, "priceNote": "¥225", "url": "https://detail.tmall.com/item.htm?id=602999237633", "vendor": "天貓・銀犀"}, {"zone": "1F 工作室", "cat": "④ 工作室設備", "name": "Bambu Lab X2D Combo 雙噴頭 3D 列印機（含 AMS 2 Pro 防潮供料箱・台灣公司貨 110V）", "qty": "1 組", "price": 42800, "priceNote": "台灣1年保固", "url": "https://mastech3d.shopstore.tw/category/BAMBU%E7%B3%BB%E5%88%97", "vendor": "台灣達億 Mastech3D"}, {"zone": "1F 工作室", "cat": "④ 工作室設備", "name": "3D 列印耗材與配件包（ASA/PC/PA-CF/TPU 線材＋0.4/0.6mm 硬化鋼噴嘴＋PEI板＋熱熔銅螺母＋排風管）", "qty": "1 批", "price": 5000, "priceNote": "預估・併海運", "url": "https://s.taobao.com/search?q=ASA+TPU+PEI+%E7%83%AD%E7%86%94%E8%9E%BA%E6%AF%8D+3D%E6%89%93%E5%8D%B0", "vendor": "淘寶搜尋打包"}, {"zone": "2F 主臥", "cat": "② 淘寶家具", "name": "冬木 實木齊邊雙人床架（外徑 156×209×96 cm）", "qty": "1 張", "price": 8325, "priceNote": "¥1,850", "url": "https://detail.tmall.com/item.htm?id=924253093765&skuId=6063958572283", "vendor": "天貓・冬木"}, {"zone": "2F 主臥", "cat": "② 淘寶家具", "name": "美妙思 22cm 捲包獨立筒雙人床墊（150×200×22 cm）", "qty": "1 張", "price": 3690, "priceNote": "¥820", "url": "https://detail.tmall.com/item.htm?id=847744274197", "vendor": "天貓・美妙思"}, {"zone": "2F 主臥", "cat": "② 淘寶家具", "name": "秉泰 卡其灰 1.4m 推拉門衣櫃（140×60×200 cm）", "qty": "1 座", "price": 9018, "priceNote": "¥2,004", "url": "https://detail.tmall.com/item.htm?id=737836593829", "vendor": "天貓・秉泰"}, {"zone": "2F 主臥", "cat": "② 淘寶家具", "name": "傳績 橡膠木原木色雙抽床頭櫃（45×35×50 cm）", "qty": "2 個", "price": 2714, "priceNote": "¥301.6×2", "url": "https://detail.tmall.com/item.htm?id=921674642690", "vendor": "天貓・傳績"}, {"zone": "1F 臥室", "cat": "② 淘寶家具", "name": "木和工 原木橡木雙人床架（適用 150×200 高鋪）", "qty": "1 張", "price": 3969, "priceNote": "¥882", "url": "https://detail.tmall.com/item.htm?id=854849822759&skuId=5993991969406", "vendor": "天貓・木和工"}, {"zone": "1F 臥室", "cat": "② 淘寶家具", "name": "美妙思 22cm 捲包獨立筒雙人床墊（150×200×22 cm）", "qty": "1 張", "price": 3690, "priceNote": "¥820", "url": "https://detail.tmall.com/item.htm?id=847744274197", "vendor": "天貓・美妙思"}, {"zone": "1F 臥室", "cat": "② 淘寶家具", "name": "聿臣木業 E0 松木 1.2m 三門衣櫃（120×60×200 cm｜⚠️現場複量若寬<315cm建議改推拉門）", "qty": "1 座", "price": 6723, "priceNote": "¥1,493.5", "url": "https://detail.tmall.com/item.htm?id=949598621790", "vendor": "天貓・聿臣"}, {"zone": "1F 臥室", "cat": "② 淘寶家具", "name": "織布鳥 奶白落葉松實木床頭櫃（40×40×48 cm）", "qty": "2 個", "price": 2138, "priceNote": "¥237.5×2", "url": "https://detail.tmall.com/item.htm?id=978047627718", "vendor": "天貓・織布鳥"}, {"zone": "2F 辦公室", "cat": "② 淘寶家具", "name": "月燁家居 1.6m 暖橡木三抽電腦書桌（160×60×75 cm）", "qty": "1 張", "price": 3083, "priceNote": "¥685", "url": "https://detail.tmall.com/item.htm?id=1019699492821", "vendor": "天貓・月燁"}, {"zone": "2F 辦公室", "cat": "② 淘寶家具", "name": "木軒夢 全網鏤空帶頭枕人體工學椅", "qty": "1 張", "price": 1476, "priceNote": "¥328", "url": "https://detail.tmall.com/item.htm?id=1046120929470", "vendor": "天貓・木軒夢"}, {"zone": "2F 辦公室", "cat": "② 淘寶家具", "name": "君來旺 暖白簡約落地書櫃（80×30×172 cm）", "qty": "1 座", "price": 2241, "priceNote": "¥498", "url": "https://detail.tmall.com/item.htm?id=788136332901", "vendor": "天貓・君來旺"}, {"zone": "1F 客廳與玄關", "cat": "② 淘寶家具", "name": "宜尚靚家 2.0m 奶白橡木三人沙發（200×90×85 cm）", "qty": "1 組", "price": 9797, "priceNote": "¥2,177", "url": "https://detail.tmall.com/item.htm?id=1059091585430", "vendor": "天貓・宜尚靚家"}, {"zone": "1F 客廳與玄關", "cat": "② 淘寶家具", "name": "凡戀品 1.8m 原木奶油圓角電視櫃（180×34×40 cm）", "qty": "1 座", "price": 3456, "priceNote": "¥768", "url": "https://detail.tmall.com/item.htm?id=841081971475", "vendor": "天貓・凡戀品"}, {"zone": "1F 客廳與玄關", "cat": "② 淘寶家具", "name": "家鴻錦 1.2m 全實木岩板茶几（120×60×45 cm）", "qty": "1 張", "price": 2214, "priceNote": "¥492", "url": "https://detail.tmall.com/item.htm?id=768712618151", "vendor": "天貓・家鴻錦"}, {"zone": "1F 客廳與玄關", "cat": "② 淘寶家具", "name": "林越家具 1.0m 奶油白玄關鞋櫃（100×35×90 cm）", "qty": "1 座", "price": 1989, "priceNote": "¥442", "url": "https://detail.tmall.com/item.htm?id=1094938763672&skuId=6317693386577", "vendor": "天貓・林越"}, {"zone": "1F 客廳與玄關", "cat": "③ Momo家電", "name": "TCL 65Q6C 65吋 QD-Mini LED 144Hz 電視（含基本安裝・寬145×深32×高90 cm）", "qty": "1 台", "price": 25900, "priceNote": "全機3年保固", "url": "https://www.momoshop.com.tw/goods/GoodsDetail.jsp?i_code=14267987", "vendor": "Momo 購物網"}, {"zone": "1F 走道與陽台", "cat": "③ Momo家電", "name": "Panasonic NR-B427TVS-B 422L 冰霧銀變頻雙門冰箱（含標準安裝・寬70×深75×高165 cm）", "qty": "1 台", "price": 22616, "priceNote": "可再退貨物稅-$2,000", "url": "https://www.momoshop.com.tw/goods/GoodsDetail.jsp?i_code=15720199", "vendor": "Momo 購物網"}, {"zone": "1F 走道與陽台", "cat": "③ Momo家電", "name": "Panasonic NA-V130LB-L 13kg 變頻直立洗衣機（含標準安裝・寬55×深64×高102 cm）", "qty": "1 台", "price": 17512, "priceNote": "窄身適配陽台", "url": "https://www.momoshop.com.tw/goods/GoodsDetail.jsp?i_code=9354940", "vendor": "Momo 購物網"}, {"zone": "全室海運物流", "cat": "② 淘寶家具", "name": "淘寶 23 件家具海運專線／官方直郵總運費（估 16,700～20,700，取中位數）", "qty": "1 批", "price": 18700, "priceNote": "約 670 kg / 4.3 CBM", "url": "", "vendor": "海運專線／官方集運"}, {"zone": "全室硬裝裝修", "cat": "① 裝修預算", "name": "全室油漆工程（待確認含兩間廁所磁磚漆）", "qty": "1 式", "price": 80000, "priceNote": "本地工班", "url": "", "vendor": "本地工班"}, {"zone": "全室硬裝裝修", "cat": "① 裝修預算", "name": "背膠仿木地板（1F 室內 17.5 坪＋2F 10 坪，最後一道施工）", "qty": "1 式", "price": 36500, "priceNote": "本地備料／施工", "url": "", "vendor": "本地廠商"}, {"zone": "1F / 2F 衛浴", "cat": "① 裝修預算", "name": "廁所衛浴三大件（馬桶＋面盆＋淋浴龍頭組）", "qty": "2 套", "price": 17000, "priceNote": "材料費", "url": "", "vendor": "本地衛浴"}, {"zone": "1F / 2F 衛浴", "cat": "① 裝修預算", "name": "衛浴三大件安裝工資", "qty": "2 間", "price": 6000, "priceNote": "師傅工資", "url": "", "vendor": "本地水電"}, {"zone": "1F 衛浴", "cat": "① 裝修預算", "name": "1F 衛浴 L 型乾濕分離（齊柱邊拉門＋止水門檻）", "qty": "1 座", "price": 10000, "priceNote": "先抓1萬・現場丈量", "url": "", "vendor": "本地淋浴門"}, {"zone": "全室硬裝裝修", "cat": "① 裝修預算", "name": "鋁門窗修繕／調整", "qty": "1 式", "price": 5000, "priceNote": "最優先進場", "url": "", "vendor": "本地鋁門窗"}, {"zone": "1F / 2F 四間房", "cat": "① 裝修預算", "name": "房間超薄吸頂燈（單價 $2,000）", "qty": "4 盞", "price": 8000, "priceNote": "1F兩房＋2F兩房", "url": "", "vendor": "燈具"}, {"zone": "廁所＋廚房", "cat": "① 裝修預算", "name": "廁所與廚房超薄燈", "qty": "7 盞", "price": 14000, "priceNote": "2間衛浴＋廚房", "url": "", "vendor": "燈具"}, {"zone": "全室硬裝裝修", "cat": "① 裝修預算", "name": "裝燈師傅工資（1 天）", "qty": "1 工", "price": 3000, "priceNote": "油漆後安裝", "url": "", "vendor": "本地水電"}, {"zone": "全室硬裝裝修", "cat": "① 裝修預算", "name": "台灣 118 型 110V 開關×20 ＋ 三孔接地插座×20（含備品・非中國86型）", "qty": "各 20 個", "price": 5000, "priceNote": "預估・待結帳核實", "url": "https://item.taobao.com/item.htm?id=619484346025", "vendor": "淘寶・台灣118型面板"}];
-const STORE_KEY = "chenggong_simple_list_v1";
+const STORE_BOUGHT = "chenggong_simple_list_v1";
+const STORE_MEMO   = "chenggong_simple_memo_v2";
+
 let boughtMap = {};
-try { boughtMap = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch(e) {}
+let memoMap = {};
+try { boughtMap = JSON.parse(localStorage.getItem(STORE_BOUGHT) || "{}"); } catch(e) {}
+try { memoMap   = JSON.parse(localStorage.getItem(STORE_MEMO)   || "{}"); } catch(e) {}
 let activeZone = "全部";
 
 const fmt = (n) => "$" + Math.round(n).toLocaleString("zh-TW");
+const esc = (s) => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+function extractUrls(text) {
+  if (!text) return [];
+  return text.match(/https?:\/\/[^\s"'<>]+/g) || [];
+}
+
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window._t);
+  window._t = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+function countMemos() {
+  return ITEMS.reduce((acc, _, idx) => acc + ((memoMap[idx] || "").trim() ? 1 : 0), 0);
+}
+
+function updateMemoBadge() {
+  const c = countMemos();
+  document.getElementById("memoCount").textContent = c;
+}
 
 function renderSummary() {
   const sums = {"① 裝修預算": 0, "② 淘寶家具": 0, "③ Momo家電": 0, "④ 工作室設備": 0};
   ITEMS.forEach(it => { if (sums[it.cat] !== undefined) sums[it.cat] += it.price; });
-  const grand = Object.values(sums).reduce((a,b)=>a+b, 0) - 2000; // 扣冰箱退稅 2,000
+  const grand = Object.values(sums).reduce((a,b)=>a+b, 0) - 2000;
   document.getElementById("summaryCards").innerHTML = `
     <div class="sbox"><div class="lbl">① 裝修預算（含燈具＋開關插座）</div><div class="val">${fmt(sums["① 裝修預算"])}</div><div class="note">油漆/木地板/衛浴/乾濕分離/燈具</div></div>
     <div class="sbox"><div class="lbl">② 淘寶純家具（23件＋海運）</div><div class="val">${fmt(sums["② 淘寶家具"])}</div><div class="note">上限 10 萬內（含 2 張床墊）</div></div>
@@ -190,12 +250,13 @@ function renderSummary() {
 }
 
 function renderFilters() {
-  const zones = ["全部", ...new Set(ITEMS.map(i => i.zone))];
+  const zones = ["全部", "📝 只看有備註", ...new Set(ITEMS.map(i => i.zone))];
   const cats = ["① 裝修預算", "② 淘寶家具", "③ Momo家電", "④ 工作室設備"];
   const allTabs = [...zones, ...cats];
-  document.getElementById("zoneFilters").innerHTML = allTabs.map(z =>
-    `<button class="pill ${activeZone===z?'active':''}" onclick="setZone('${z}')">${z}</button>`
-  ).join("");
+  document.getElementById("zoneFilters").innerHTML = allTabs.map(z => {
+    const extraCls = z === "📝 只看有備註" ? "memo-pill" : "";
+    return `<button class="pill ${extraCls} ${activeZone===z?'active':''}" onclick="setZone('${z}')">${z}</button>`;
+  }).join("");
 }
 
 function setZone(z) {
@@ -206,23 +267,71 @@ function setZone(z) {
 
 function toggleBought(idx) {
   boughtMap[idx] = !boughtMap[idx];
-  try { localStorage.setItem(STORE_KEY, JSON.stringify(boughtMap)); } catch(e) {}
+  try { localStorage.setItem(STORE_BOUGHT, JSON.stringify(boughtMap)); } catch(e) {}
   renderTable();
 }
 
+function onMemoInput(idx, el) {
+  const val = el.value;
+  memoMap[idx] = val;
+  try { localStorage.setItem(STORE_MEMO, JSON.stringify(memoMap)); } catch(e) {}
+  // Live-update clickable preview links & print mirror without losing textarea focus!
+  const linksBox = document.getElementById("ml_" + idx);
+  const printBox = document.getElementById("pm_" + idx);
+  const rowEl = document.getElementById("row_" + idx);
+  if (printBox) printBox.textContent = val;
+  if (rowEl) rowEl.classList.toggle("has-memo", !!val.trim());
+  if (linksBox) {
+    const urls = extractUrls(val);
+    linksBox.innerHTML = urls.map((u, k) =>
+      `<a class="alt-link" href="${esc(u)}" target="_blank" rel="noopener">🔗 預覽想換連結${urls.length>1 ? k+1 : ''} ↗</a>`
+    ).join("");
+  }
+  updateMemoBadge();
+}
+
+function copyMemosForAI() {
+  const lines = [];
+  ITEMS.forEach((it, idx) => {
+    const m = (memoMap[idx] || "").trim();
+    if (m) {
+      lines.push(`${lines.length + 1}. [${it.zone}] ${it.name}（原估 ${fmt(it.price)}）\n   👉 我想換／備註：${m}`);
+    }
+  });
+  if (!lines.length) {
+    toast("您還沒在任何項目的「備註」欄貼連結或留言喔！");
+    return;
+  }
+  const out = "【成功大道 10F｜想討論更換以下採購項目】\n" + lines.join("\n\n") + "\n\n請幫我看看換成這些好不好、尺寸跟價差合不合適！";
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(out).then(() => toast(`✅ 已複製 ${lines.length} 筆備註，直接貼回聊天室跟我討論！`));
+  } else {
+    const ta = document.createElement("textarea");
+    ta.value = out; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+    toast(`✅ 已複製 ${lines.length} 筆備註，直接貼回聊天室跟我討論！`);
+  }
+}
+
 function renderTable() {
-  const rows = ITEMS.map((it, idx) => ({...it, idx})).filter(it =>
-    activeZone === "全部" || it.zone === activeZone || it.cat === activeZone
-  );
+  const rows = ITEMS.map((it, idx) => ({...it, idx})).filter(it => {
+    if (activeZone === "全部") return true;
+    if (activeZone === "📝 只看有備註") return !!((memoMap[it.idx] || "").trim());
+    return it.zone === activeZone || it.cat === activeZone;
+  });
   let total = 0;
   document.getElementById("tbody").innerHTML = rows.map(it => {
     total += it.price;
     const isB = !!boughtMap[it.idx];
+    const memo = memoMap[it.idx] || "";
+    const urls = extractUrls(memo);
     const linkHtml = it.url
       ? `<a class="buy-btn" href="${it.url}" target="_blank" rel="noopener">${it.vendor} ↗</a>`
       : `<span class="local-tag">${it.vendor}</span>`;
+    const altLinksHtml = urls.map((u, k) =>
+      `<a class="alt-link" href="${esc(u)}" target="_blank" rel="noopener">🔗 預覽想換連結${urls.length>1 ? k+1 : ''} ↗</a>`
+    ).join("");
     return `
-      <tr class="${isB ? 'bought' : ''}">
+      <tr id="row_${it.idx}" class="${isB ? 'bought' : ''} ${memo.trim() ? 'has-memo' : ''}">
         <td class="no-print" style="text-align:center;">
           <input type="checkbox" class="chk" ${isB ? 'checked' : ''} onchange="toggleBought(${it.idx})">
         </td>
@@ -231,11 +340,17 @@ function renderTable() {
         <td class="qty">${it.qty}</td>
         <td>${linkHtml}</td>
         <td class="price-cell">${fmt(it.price)}<span class="pnote">${it.priceNote}</span></td>
+        <td>
+          <textarea class="memo-box" placeholder="貼上想換的淘寶/Momo連結或備註..." oninput="onMemoInput(${it.idx}, this)">${esc(memo)}</textarea>
+          <div class="memo-links" id="ml_${it.idx}">${altLinksHtml}</div>
+          <div class="print-memo" id="pm_${it.idx}">${esc(memo)}</div>
+        </td>
       </tr>
     `;
   }).join("");
   document.getElementById("footLabel").textContent = `目前顯示：${activeZone}（共 ${rows.length} 項）`;
   document.getElementById("footTotal").textContent = fmt(total);
+  updateMemoBadge();
 }
 
 renderSummary();
